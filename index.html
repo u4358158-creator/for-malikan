@@ -6,94 +6,121 @@
     <title>For Pareshay</title>
     <style>
         body {
-            background-color: #ffdae0;
-            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+            color: white;
+            font-family: 'Arial', sans-serif;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
+            justify-content: center;
             height: 100vh;
             margin: 0;
             overflow: hidden;
             text-align: center;
         }
-        .container {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-            max-width: 400px;
-            width: 90%;
-            position: relative;
-        }
-        h1 { color: #d63384; font-size: 24px; }
-        .buttons { margin-top: 20px; display: flex; justify-content: center; gap: 10px; }
-        button {
-            padding: 10px 20px;
-            font-size: 18px;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        #yesBtn { background-color: #ff4d6d; color: white; }
-        #noBtn { background-color: #adb5bd; color: white; position: relative; }
+
+        .container { z-index: 10; padding: 20px; }
+
+        h1 { font-size: 3rem; color: #ff85a2; text-shadow: 0 0 15px rgba(255,133,162,0.6); margin-bottom: 30px; }
+
+        .btn-wrapper { display: inline-block; margin: 10px; vertical-align: top; }
         
-        .hidden { display: none; }
-        .gift-box { 
-            display: inline-block; 
-            width: 80px; height: 80px; 
-            background: #ffb3c1; 
-            margin: 10px; 
-            line-height: 80px; 
-            border-radius: 10px;
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            border: none;
             cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            display: block;
+            margin: 0 auto;
         }
-        .letter-content { font-size: 16px; color: #555; line-height: 1.5; }
+
+        #yesBtn { background: #ff4d6d; color: white; transition: 0.3s; }
+        #yesBtn:hover { transform: scale(1.1); }
+        
+        #noBtn { background: #ffffff; color: #333; position: absolute; transition: 0.1s ease; }
+
+        /* The little message boxes under the buttons */
+        .sub-text {
+            font-size: 0.8rem;
+            margin-top: 8px;
+            opacity: 0.8;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 12px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 25px;
+            animation: float 4s linear infinite;
+            top: -30px;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            to { transform: translateY(110vh) rotate(720deg); }
+        }
     </style>
 </head>
 <body>
 
-    <div id="section1" class="container">
-        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ3bmZqZzRyeHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/L4lvBpHWk_i5unISY9/giphy.gif" width="150">
-        <h1>Hey Pareshay,<br>Will you be my Valentine?</h1>
-        <div class="buttons">
-            <button id="yesBtn" onclick="nextSection(2)">YES OF COURSE</button>
-            <button id="noBtn" onmouseover="moveButton()">NO THANK YOU</button>
+    <div class="container" id="main-content">
+        <h1>Will you be my Valentine, Pareshay? ❤️</h1>
+        
+        <div class="btn-wrapper">
+            <button id="yesBtn" onclick="celebrate()">YES!!!</button>
+            <div class="sub-text">pretty please? ✨</div>
         </div>
-    </div>
 
-    <div id="section2" class="container hidden">
-        <h1>Yay! I made these for you...</h1>
-        <div class="gift-box" onclick="alert('You found a virtual hug!')">Gift 1</div>
-        <div class="gift-box" onclick="nextSection(3)">Gift 2</div>
-        <div class="gift-box" onclick="alert('You are the best!')">Gift 3</div>
-    </div>
-
-    <div id="section3" class="container hidden">
-        <h1>For My Favorite Person</h1>
-        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbnRreHFueHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/3o7TKoWXlo3S1fyl3y/giphy.gif" width="150">
-        <div class="letter-content">
-            <p><strong>To: Pareshay</strong></p>
-            <p id="personalMessage">[Waiting for your special messages to go here...]</p>
+        <div class="btn-wrapper" style="width: 150px;">
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+            <div id="noMsg" class="sub-text" style="margin-top: 60px;">I know you want to...</div>
         </div>
-        <button id="yesBtn" onclick="location.reload()">Click to Restart ❤️</button>
     </div>
 
     <script>
         function moveButton() {
-            const btn = document.getElementById('noBtn');
-            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
-            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
-            btn.style.position = 'absolute';
-            btn.style.left = x + 'px';
-            btn.style.top = y + 'px';
+            const noBtn = document.getElementById('noBtn');
+            const noMsg = document.getElementById('noMsg');
+            
+            // Randomly moves the button and the little message box with it
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 150);
+            
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            
+            // Updates the message under the No button as it moves
+            const phrases = ["Try again!", "Nope!", "Wrong button!", "Hehe, can't catch me!"];
+            noMsg.innerHTML = phrases[Math.floor(Math.random() * phrases.length)];
+            noMsg.style.position = 'fixed';
+            noMsg.style.left = x + 'px';
+            noMsg.style.top = (y + 50) + 'px';
         }
 
-        function nextSection(num) {
-            document.getElementById('section1').classList.add('hidden');
-            document.getElementById('section2').classList.add('hidden');
-            document.getElementById('section3').classList.add('hidden');
-            document.getElementById('section' + num).classList.remove('hidden');
+        function celebrate() {
+            document.getElementById('main-content').innerHTML = `
+                <h1 style="color: #ffb703; font-size: 3.5rem;">Yay! You said Yes! 💖</h1>
+                <h2 style="font-size: 2.2rem; margin-top: 20px;">I love youu so much, Pareshay</h2>
+                <p style="font-size: 1.8rem; color: #ff85a2; margin-top: 10px;">You are the prettiest woman in the world ✨</p>
+                <div style="font-size: 80px; margin-top: 30px;">🌹💍✨</div>
+            `;
+            setInterval(createHeart, 250);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 4000);
         }
     </script>
 </body>
